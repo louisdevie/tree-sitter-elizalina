@@ -1,0 +1,91 @@
+=======================
+Unquoted inline message
+=======================
+
+test: multiple words on the same line
+
+---
+(source_file
+  (blank_line)
+  (message
+    (message_name)
+    (text
+      (utext_inline))))
+
+======================
+Unquoted message block
+======================
+
+test:
+    first line of text
+    second line of text
+
+---
+(source_file
+  (blank_line)
+  (message
+    (message_name)
+    (text
+      (utext_content)
+      (utext_content))))
+
+==============
+Quoted message
+==============
+
+test: " keep the spaces around this "
+
+---
+(source_file
+  (blank_line)
+  (message
+    (message_name)
+    (text
+      (qtext_content))))
+
+================================
+Quoted message on multiple lines
+================================
+
+test: "\
+    couldn't this fit on one line ?"
+
+---
+(source_file
+  (blank_line)
+  (message
+    (message_name)
+    (text
+      (qtext_line_break)
+      (qtext_content))))
+
+=================
+Multiple messages
+=================
+
+test: inline
+
+test:
+    block line 1
+    block line 2
+
+test: "quoted"
+
+---
+(source_file
+  (blank_line)
+  (message
+    (message_name)
+    (text
+      (utext_inline)))
+  (blank_line)
+  (message
+    (message_name)
+    (text
+      (utext_content)
+      (utext_content)))
+  (blank_line)
+  (message
+    (message_name)
+    (text
+      (qtext_content))))

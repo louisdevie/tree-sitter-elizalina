@@ -1,0 +1,59 @@
+=================
+Default directive
+=================
+
+%DEFAULT
+
+---
+(source_file
+  (blank_line)
+  (simple_directive
+    (directive_name)))
+
+================
+Static directive
+================
+
+%STATIC
+
+---
+(source_file
+  (blank_line)
+  (simple_directive
+    (directive_name)))
+
+==================
+Fallback directive
+==================
+
+%FALLBACK de en
+
+---
+(source_file
+  (blank_line)
+  (simple_directive
+    (directive_name)
+    (directive_arg)
+    (directive_arg)))
+
+==========================
+Quoted directive arguments
+==========================
+
+%EXAMPLE "only one argument"
+
+---
+(source_file
+  (blank_line)
+  (simple_directive
+    (directive_name)
+    (directive_arg)))
+
+==================
+Indented directive
+:error
+==================
+
+  %NOTALLOWED
+
+---

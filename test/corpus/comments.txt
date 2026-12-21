@@ -1,0 +1,19 @@
+=======
+Comment
+=======
+
+# this is not a message
+
+---
+(source_file
+  (blank_line)
+  (comment))
+
+================
+Indented comment
+:error
+================
+
+    # this is not a valid comment
+
+---

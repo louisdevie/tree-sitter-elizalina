@@ -1,0 +1,39 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "elztm",
+      "camelcase": "elztm",
+      "title": "Elz translations",
+      "scope": "source.elztm",
+      "file-types": ["tm"],
+      "injection-regex": "^elztm$",
+      "class-name": "TreeSitterElzmessages"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Elizalina translation files",
+    "authors": [
+      {
+        "name": "Louis Devie",
+        "email": "contact@louisdevie.fr",
+        "url": "https://louisdevie.fr"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/louisdevie/tree-sitter-elzmessages"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "java": true,
+    "node": false,
+    "python": true,
+    "rust": true,
+    "swift": false,
+    "zig": false
+  }
+}

@@ -1,0 +1,32 @@
+===========
+Blank lines
+===========
+
+# blank lines above and below
+
+# two blank lines below this one, with spaces
+               
+               
+# no blank line after this because its the end of the file
+
+---
+(source_file
+  (blank_line)
+  (comment)
+  (blank_line)
+  (comment)
+  (blank_line)
+  (blank_line)
+  (comment))
+
+==================================
+Blank line and the end of the file
+==================================
+
+# as long as there is one character, we should get a blank line
+ 
+---
+(source_file
+  (blank_line)
+  (comment)
+  (blank_line))

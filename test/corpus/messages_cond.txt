@@ -1,0 +1,90 @@
+===================
+Implicit conditions
+===================
+
+test[=2]: is equal to two
+test[!=2]: is different from two
+test[~"a"]: contains the regular expression "a"
+test[!~"a"]: does not contain the regular expression "a"
+test[many]: belongs to the many category
+test[!many]: does not belong to the many category
+
+---
+
+(source_file
+  (blank_line)
+  (message
+    (message_name)
+    (condition
+      (comp
+        (comp_operator)
+        (integer_literal)))
+    (text
+      (utext_inline)))
+  (message
+    (message_name)
+    (condition
+      (comp
+        (comp_operator)
+        (integer_literal)))
+    (text
+      (utext_inline)))
+  (message
+    (message_name)
+    (condition
+      (comp
+        (comp_operator)
+        (string_literal)))
+    (text
+      (utext_inline)))
+  (message
+    (message_name)
+    (condition
+      (comp
+        (comp_operator)
+        (string_literal)))
+    (text
+      (utext_inline))))
+
+===================
+bullshit
+:skip
+===================
+
+# test[few and !=10]: conjunction
+# test[=2, =3, =4]: disjunction
+# test[few and !=10, =3, =4]: both
+
+===================
+Explicit conditions
+:skip
+===================
+
+test[number = 2]: is equal to two
+test[number != 2]: is different from two
+test[string ~ "a"]: contains the regular expression "a"
+test[string !~ "a"]: does not contain the regular expression "a"
+test[many number]: belongs to the many category
+test[!many number]: does not belong to the many category
+test[number = 2 and string !~ "trees?"]: conjunction
+test[number = 2, number = 3]: disjunction
+test[number = 2 and string !~ "trees?", number = 3]: both
+
+=================
+Nested conditions
+:skip
+=================
+
+test:
+  - [num_guests = 0]:
+    - [gender_of_host = "f"]: ...
+    - [gender_of_host = "m"]: ...
+  - [num_guests = 1]:
+    - [gender_of_host = "f"]: ...
+    - [gender_of_host = "m"]: ...
+  - [num_guests = 2]:
+    - [gender_of_host = "f"]: ...
+    - [gender_of_host = "m"]: ...
+  - [else]:
+    - [gender_of_host = "f"]: ...
+    - [gender_of_host = "m"]: ...
