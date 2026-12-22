@@ -27,54 +27,74 @@ export default grammar({
 
     comment: ($) => seq("#", optional($._COMMENT_TEXT), $._NEWLINE),
 
-    directive: ($) => seq("%", $.DIRECTIVE_NAME, repeat($.scalar), $._NEWLINE),
+    directive: ($) => seq("%", $.DIRECTIVE_NAME, repeat($._scalar), $._NEWLINE),
 
     message: ($) =>
-      seq($.IDENTIFIER, optional($.condition), ":", $.message_body),
+      seq(
+        field("name", $.IDENTIFIER),
+        field("condition", optional($._condition)),
+        ":",
+        field("body", $._message_body),
+      ),
 
     _blank_line: ($) => alias($._NEWLINE, $.blank_line),
 
-    message_body: ($) =>
-      choice($.quoted_body, $.inline_body, $.block_body, $.flow_body),
+    _message_body: ($) =>
+      choice($._quoted_body, $.inline_body, $.block_body, $.flow_body),
 
-    quoted_body: ($) => seq($.quoted_template, $._NEWLINE),
+    _quoted_body: ($) => seq($.quoted_template, $._NEWLINE),
 
     inline_body: ($) =>
       seq(
-        repeat(choice($.interpolation, $.ESCAPED_BRACES, $.U_MESSAGE_TEXT)),
+        repeat(choice($.interpolation, $.ESCAPED_BRACES, $.UI_MESSAGE_TEXT)),
         $._NEWLINE,
       ),
 
     block_body: ($) =>
-      seq(/>|\|/, $._NEWLINE, $._INDENT, repeat($.inline_body), $._DEDENT),
+      seq(/>|\|/, $._NEWLINE, $._INDENT, repeat($.block_body_line), $._DEDENT),
 
     flow_body: ($) =>
       seq(
         $._NEWLINE,
         $._INDENT,
-        choice(repeat($.subcondition), repeat($.inline_body)),
+        choice(repeat($.subcondition), repeat($.block_body_line)),
         $._DEDENT,
       ),
 
-    subcondition: ($) => seq($.condition, ":", $.message_body),
+    block_body_line: ($) =>
+      seq(
+        repeat(choice($.interpolation, $.ESCAPED_BRACES, $.UB_MESSAGE_TEXT)),
+        $._NEWLINE,
+      ),
 
-    condition: ($) => seq("[", $.predicate, "]"),
+    subcondition: ($) => seq($._condition, ":", $._message_body),
 
-    predicate: ($) =>
-      choice($.or_predicate, $.and_predicate, $.primary_predicate),
+    _condition: ($) => seq("[", $._predicate, "]"),
 
-    or_predicate: ($) => prec(PREC.OR, seq($.predicate, ",", $.and_predicate)),
+    _predicate: ($) =>
+      choice($.or_predicate, $.and_predicate, $._primary_predicate),
 
-    and_predicate: ($) => seq($.predicate, "and", $.primary_predicate),
+    or_predicate: ($) => prec(PREC.OR, seq($._predicate, ",", $.and_predicate)),
 
-    primary_predicate: ($) => choice($.comparison, $.property_check),
+    and_predicate: ($) => seq($._predicate, "and", $._primary_predicate),
 
-    comparison: ($) => seq(optional($.IDENTIFIER), /!?[=~]/, $.scalar),
+    _primary_predicate: ($) => choice($.comparison, $.property_check),
+
+    comparison: ($) =>
+      seq(
+        field("operand", optional($.IDENTIFIER)),
+        field("operator", /!?[=~]/),
+        field("value", $._scalar),
+      ),
 
     property_check: ($) =>
-      seq(optional("!"), $.property_keyword, optional($.IDENTIFIER)),
+      seq(
+        optional(field("negation", "!")),
+        $.PROPERTY_KEYWORD,
+        optional($.IDENTIFIER),
+      ),
 
-    property_keyword: ($) => /zero|one|two|few|many|other|empty/,
+    PROPERTY_KEYWORD: ($) => /zero|one|two|few|many|other|empty/,
 
     ESCAPED_BRACES: ($) => /\{\{|}}/,
 
@@ -100,7 +120,7 @@ export default grammar({
 
     format_option: ($) => seq($.IDENTIFIER, "(", $.scalar_or_subtemplate, ")"),
 
-    scalar_or_subtemplate: ($) => choice($.plain_scalar, $.quoted_template),
+    scalar_or_subtemplate: ($) => choice($._plain_scalar, $.quoted_template),
 
     quoted_template: ($) =>
       seq(
@@ -116,9 +136,9 @@ export default grammar({
         '"',
       ),
 
-    scalar: ($) => choice($.plain_scalar, $.quoted_string),
+    _scalar: ($) => choice($._plain_scalar, $.quoted_string),
 
-    plain_scalar: ($) => choice($.INTEGER, $.IDENTIFIER),
+    _plain_scalar: ($) => choice($.INTEGER, $.IDENTIFIER),
 
     quoted_string: ($) =>
       seq('"', repeat(choice($.STRING_TEXT, $.ESCAPE_SEQUENCE)), '"'),
@@ -137,7 +157,9 @@ export default grammar({
 
     BAD_ESCAPE_SEQUENCE: () => /\\[^\n\\"trn]/,
 
-    U_MESSAGE_TEXT: () => /[^{}\n]+/,
+    UI_MESSAGE_TEXT: () => /[^{}\s\f\uFEFF\u2060\u200B"][^{}\n]*/,
+
+    UB_MESSAGE_TEXT: () => /[^{}\s\f\uFEFF\u2060\u200B\[][^{}\n]*/,
 
     Q_MESSAGE_TEXT: () => /[^{}\n\\"]+/,
   },

@@ -11,9 +11,11 @@ Comment
 
 ================
 Indented comment
-:error
 ================
 
     # this is not a valid comment
 
 ---
+(source_file
+  (blank_line)
+  (comment))

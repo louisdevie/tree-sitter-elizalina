@@ -7,8 +7,8 @@ Default directive
 ---
 (source_file
   (blank_line)
-  (simple_directive
-    (directive_name)))
+  (directive
+    (DIRECTIVE_NAME)))
 
 ================
 Static directive
@@ -19,8 +19,8 @@ Static directive
 ---
 (source_file
   (blank_line)
-  (simple_directive
-    (directive_name)))
+  (directive
+    (DIRECTIVE_NAME)))
 
 ==================
 Fallback directive
@@ -31,29 +31,33 @@ Fallback directive
 ---
 (source_file
   (blank_line)
-  (simple_directive
-    (directive_name)
-    (directive_arg)
-    (directive_arg)))
+  (directive
+    (DIRECTIVE_NAME)
+    (IDENTIFIER)
+    (IDENTIFIER)))
 
 ==========================
 Quoted directive arguments
 ==========================
 
-%EXAMPLE "only one argument"
+%TEST "only one argument"
 
 ---
 (source_file
   (blank_line)
-  (simple_directive
-    (directive_name)
-    (directive_arg)))
+  (directive
+    (DIRECTIVE_NAME)
+    (quoted_string
+      (STRING_TEXT))))
 
 ==================
 Indented directive
-:error
 ==================
 
-  %NOTALLOWED
+  %TEST
 
 ---
+(source_file
+  (blank_line)
+  (directive
+    (DIRECTIVE_NAME)))

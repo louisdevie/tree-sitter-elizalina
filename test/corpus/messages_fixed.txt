@@ -8,13 +8,13 @@ test: multiple words on the same line
 (source_file
   (blank_line)
   (message
-    (message_name)
-    (text
-      (utext_inline))))
+    name: (IDENTIFIER)
+    body: (inline_body
+      (UI_MESSAGE_TEXT))))
 
-======================
-Unquoted message block
-======================
+=====================
+Unquoted "flow" block
+=====================
 
 test:
     first line of text
@@ -24,10 +24,12 @@ test:
 (source_file
   (blank_line)
   (message
-    (message_name)
-    (text
-      (utext_content)
-      (utext_content))))
+    name: (IDENTIFIER)
+    body: (flow_body
+      (block_body_line
+        (UB_MESSAGE_TEXT))
+      (block_body_line
+        (UB_MESSAGE_TEXT)))))
 
 ==============
 Quoted message
@@ -39,9 +41,9 @@ test: " keep the spaces around this "
 (source_file
   (blank_line)
   (message
-    (message_name)
-    (text
-      (qtext_content))))
+    name: (IDENTIFIER)
+    body: (quoted_template
+      (Q_MESSAGE_TEXT))))
 
 ================================
 Quoted message on multiple lines
@@ -54,10 +56,10 @@ test: "\
 (source_file
   (blank_line)
   (message
-    (message_name)
-    (text
-      (qtext_line_break)
-      (qtext_content))))
+    name: (IDENTIFIER)
+    body: (quoted_template
+      (ESCAPE_SEQUENCE)
+      (Q_MESSAGE_TEXT))))
 
 =================
 Multiple messages
@@ -75,17 +77,19 @@ test: "quoted"
 (source_file
   (blank_line)
   (message
-    (message_name)
-    (text
-      (utext_inline)))
+    name: (IDENTIFIER)
+    body: (inline_body
+      (UI_MESSAGE_TEXT)))
   (blank_line)
   (message
-    (message_name)
-    (text
-      (utext_content)
-      (utext_content)))
-  (blank_line)
+    name: (IDENTIFIER)
+    body: (flow_body
+      (block_body_line
+        (UB_MESSAGE_TEXT))
+      (block_body_line
+        (UB_MESSAGE_TEXT))
+      (block_body_line)))
   (message
-    (message_name)
-    (text
-      (qtext_content))))
+    name: (IDENTIFIER)
+    body: (quoted_template
+      (Q_MESSAGE_TEXT))))

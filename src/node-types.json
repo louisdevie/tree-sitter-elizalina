@@ -8,11 +8,19 @@
       "required": true,
       "types": [
         {
-          "type": "predicate",
+          "type": "and_predicate",
           "named": true
         },
         {
-          "type": "primary_predicate",
+          "type": "comparison",
+          "named": true
+        },
+        {
+          "type": "or_predicate",
+          "named": true
+        },
+        {
+          "type": "property_check",
           "named": true
         }
       ]
@@ -27,7 +35,30 @@
       "required": false,
       "types": [
         {
-          "type": "inline_body",
+          "type": "block_body_line",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "block_body_line",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "ESCAPED_BRACES",
+          "named": true
+        },
+        {
+          "type": "UB_MESSAGE_TEXT",
+          "named": true
+        },
+        {
+          "type": "interpolation",
           "named": true
         }
       ]
@@ -41,35 +72,35 @@
   {
     "type": "comparison",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "IDENTIFIER",
-          "named": true
-        },
-        {
-          "type": "scalar",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "condition",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "predicate",
-          "named": true
-        }
-      ]
+    "fields": {
+      "operand": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "IDENTIFIER",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "IDENTIFIER",
+            "named": true
+          },
+          {
+            "type": "INTEGER",
+            "named": true
+          },
+          {
+            "type": "quoted_string",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -85,7 +116,15 @@
           "named": true
         },
         {
-          "type": "scalar",
+          "type": "IDENTIFIER",
+          "named": true
+        },
+        {
+          "type": "INTEGER",
+          "named": true
+        },
+        {
+          "type": "quoted_string",
           "named": true
         }
       ]
@@ -100,7 +139,7 @@
       "required": false,
       "types": [
         {
-          "type": "inline_body",
+          "type": "block_body_line",
           "named": true
         },
         {
@@ -161,7 +200,7 @@
           "named": true
         },
         {
-          "type": "U_MESSAGE_TEXT",
+          "type": "UI_MESSAGE_TEXT",
           "named": true
         },
         {
@@ -197,51 +236,69 @@
   {
     "type": "message",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "IDENTIFIER",
-          "named": true
-        },
-        {
-          "type": "condition",
-          "named": true
-        },
-        {
-          "type": "message_body",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "message_body",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "block_body",
-          "named": true
-        },
-        {
-          "type": "flow_body",
-          "named": true
-        },
-        {
-          "type": "inline_body",
-          "named": true
-        },
-        {
-          "type": "quoted_body",
-          "named": true
-        }
-      ]
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          },
+          {
+            "type": "flow_body",
+            "named": true
+          },
+          {
+            "type": "inline_body",
+            "named": true
+          },
+          {
+            "type": "quoted_template",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "[",
+            "named": false
+          },
+          {
+            "type": "]",
+            "named": false
+          },
+          {
+            "type": "and_predicate",
+            "named": true
+          },
+          {
+            "type": "comparison",
+            "named": true
+          },
+          {
+            "type": "or_predicate",
+            "named": true
+          },
+          {
+            "type": "property_check",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "IDENTIFIER",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -257,64 +314,11 @@
           "named": true
         },
         {
-          "type": "predicate",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "plain_scalar",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "IDENTIFIER",
-          "named": true
-        },
-        {
-          "type": "INTEGER",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "predicate",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "and_predicate",
+          "type": "comparison",
           "named": true
         },
         {
           "type": "or_predicate",
-          "named": true
-        },
-        {
-          "type": "primary_predicate",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "primary_predicate",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "comparison",
           "named": true
         },
         {
@@ -327,7 +331,18 @@
   {
     "type": "property_check",
     "named": true,
-    "fields": {},
+    "fields": {
+      "negation": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "!",
+            "named": false
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
@@ -337,22 +352,7 @@
           "named": true
         },
         {
-          "type": "property_keyword",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "quoted_body",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "quoted_template",
+          "type": "PROPERTY_KEYWORD",
           "named": true
         }
       ]
@@ -420,25 +420,6 @@
     }
   },
   {
-    "type": "scalar",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "plain_scalar",
-          "named": true
-        },
-        {
-          "type": "quoted_string",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "scalar_or_subtemplate",
     "named": true,
     "fields": {},
@@ -447,7 +428,11 @@
       "required": true,
       "types": [
         {
-          "type": "plain_scalar",
+          "type": "IDENTIFIER",
+          "named": true
+        },
+        {
+          "type": "INTEGER",
           "named": true
         },
         {
@@ -494,11 +479,35 @@
       "required": true,
       "types": [
         {
-          "type": "condition",
+          "type": "and_predicate",
           "named": true
         },
         {
-          "type": "message_body",
+          "type": "block_body",
+          "named": true
+        },
+        {
+          "type": "comparison",
+          "named": true
+        },
+        {
+          "type": "flow_body",
+          "named": true
+        },
+        {
+          "type": "inline_body",
+          "named": true
+        },
+        {
+          "type": "or_predicate",
+          "named": true
+        },
+        {
+          "type": "property_check",
+          "named": true
+        },
+        {
+          "type": "quoted_template",
           "named": true
         }
       ]
@@ -561,6 +570,10 @@
     "named": true
   },
   {
+    "type": "PROPERTY_KEYWORD",
+    "named": true
+  },
+  {
     "type": "Q_MESSAGE_TEXT",
     "named": true
   },
@@ -569,7 +582,11 @@
     "named": true
   },
   {
-    "type": "U_MESSAGE_TEXT",
+    "type": "UB_MESSAGE_TEXT",
+    "named": true
+  },
+  {
+    "type": "UI_MESSAGE_TEXT",
     "named": true
   },
   {
@@ -586,10 +603,6 @@
   },
   {
     "type": "blank_line",
-    "named": true
-  },
-  {
-    "type": "property_keyword",
     "named": true
   },
   {

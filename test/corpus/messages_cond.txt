@@ -14,37 +14,43 @@ test[!many]: does not belong to the many category
 (source_file
   (blank_line)
   (message
-    (message_name)
-    (condition
-      (comp
-        (comp_operator)
-        (integer_literal)))
-    (text
-      (utext_inline)))
+    name: (IDENTIFIER)
+    condition: (comparison
+      value: (INTEGER))
+    body: (inline_body
+      (UI_MESSAGE_TEXT)))
   (message
-    (message_name)
-    (condition
-      (comp
-        (comp_operator)
-        (integer_literal)))
-    (text
-      (utext_inline)))
+    name: (IDENTIFIER)
+    condition: (comparison
+      value: (INTEGER))
+    body: (inline_body
+      (UI_MESSAGE_TEXT)))
   (message
-    (message_name)
-    (condition
-      (comp
-        (comp_operator)
-        (string_literal)))
-    (text
-      (utext_inline)))
+    name: (IDENTIFIER)
+    condition: (comparison
+      value: (quoted_string
+        (STRING_TEXT)))
+    body: (inline_body
+      (UI_MESSAGE_TEXT)))
   (message
-    (message_name)
-    (condition
-      (comp
-        (comp_operator)
-        (string_literal)))
-    (text
-      (utext_inline))))
+    name: (IDENTIFIER)
+    condition: (comparison
+      value: (quoted_string
+        (STRING_TEXT)))
+    body: (inline_body
+      (UI_MESSAGE_TEXT)))
+  (message
+    name: (IDENTIFIER)
+    condition: (property_check
+      (PROPERTY_KEYWORD))
+    body: (inline_body
+      (UI_MESSAGE_TEXT)))
+  (message
+    name: (IDENTIFIER)
+    condition: (property_check
+      (PROPERTY_KEYWORD))
+    body: (inline_body
+      (UI_MESSAGE_TEXT))))
 
 ===================
 bullshit
