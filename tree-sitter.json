@@ -3,12 +3,12 @@
   "grammars": [
     {
       "name": "elztm",
-      "camelcase": "elztm",
-      "title": "Elz translations",
+      "camelcase": "ElzTM",
+      "title": "Elizalina translations",
       "scope": "source.elztm",
-      "file-types": ["tm"],
+      "file-types": ["tm", "TM"],
       "injection-regex": "^elztm$",
-      "class-name": "TreeSitterElzmessages"
+      "class-name": "TreeSitterElizalinaTranslations"
     }
   ],
   "metadata": {
@@ -23,7 +23,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/louisdevie/tree-sitter-elzmessages"
+      "repository": "https://louisdevie.fr/tree-sitter-elizalina"
     }
   },
   "bindings": {

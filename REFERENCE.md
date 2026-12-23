@@ -1,3 +1,5 @@
+# Syntax reference
+
 ## Grammar
 
 ```ebnf

@@ -14,7 +14,7 @@ const PREC = {
 };
 
 export default grammar({
-  name: "elzmessages",
+  name: "elztm",
 
   extras: () => [/[\s\f\uFEFF\u2060\u200B]|\r?\n/],
 
@@ -28,6 +28,8 @@ export default grammar({
     comment: ($) => seq("#", optional($._COMMENT_TEXT), $._NEWLINE),
 
     directive: ($) => seq("%", $.DIRECTIVE_NAME, repeat($._scalar), $._NEWLINE),
+
+    // Messages
 
     message: ($) =>
       seq(
@@ -71,6 +73,8 @@ export default grammar({
 
     _condition: ($) => seq("[", $._predicate, "]"),
 
+    // Predicates
+
     _predicate: ($) =>
       choice($.or_predicate, $.and_predicate, $._primary_predicate),
 
@@ -94,9 +98,7 @@ export default grammar({
         optional($.IDENTIFIER),
       ),
 
-    PROPERTY_KEYWORD: ($) => /zero|one|two|few|many|other|empty/,
-
-    ESCAPED_BRACES: ($) => /\{\{|}}/,
+    // Text interpolation
 
     interpolation: ($) =>
       seq(
@@ -136,6 +138,8 @@ export default grammar({
         '"',
       ),
 
+    // Scalar values
+
     _scalar: ($) => choice($._plain_scalar, $.quoted_string),
 
     _plain_scalar: ($) => choice($.INTEGER, $.IDENTIFIER),
@@ -143,24 +147,37 @@ export default grammar({
     quoted_string: ($) =>
       seq('"', repeat(choice($.STRING_TEXT, $.ESCAPE_SEQUENCE)), '"'),
 
-    _COMMENT_TEXT: () => /.+/,
+    // Words
+
+    PROPERTY_KEYWORD: () => /zero|one|two|few|many|other|empty/,
 
     DIRECTIVE_NAME: () => /[A-Z]+/,
 
-    INTEGER: () => /[0-9]+/,
-
     IDENTIFIER: () => /[_\p{XID_Start}][_\p{XID_Continue}]*/u,
 
+    // Integers
+
+    INTEGER: () => /[0-9]+/,
+
+    // String and template contents
+
+    _COMMENT_TEXT: () => /.+/,
+
     STRING_TEXT: () => /[^"\n\\]+/,
+
+    // Quoted: like STRING_TEXT, but also exclude curly braces
+    Q_MESSAGE_TEXT: () => /[^{}\n\\"]+/,
+
+    // Unquoted Inline: cannot start with double quotes
+    UI_MESSAGE_TEXT: () => /[^{}\s\f\uFEFF\u2060\u200B"][^{}\n]*/,
+
+    // Unquoted Block: cannot start with a square bracket
+    UB_MESSAGE_TEXT: () => /[^{}\s\f\uFEFF\u2060\u200B\[][^{}\n]*/,
 
     ESCAPE_SEQUENCE: () => /\\[\n\\"trn]/,
 
     BAD_ESCAPE_SEQUENCE: () => /\\[^\n\\"trn]/,
 
-    UI_MESSAGE_TEXT: () => /[^{}\s\f\uFEFF\u2060\u200B"][^{}\n]*/,
-
-    UB_MESSAGE_TEXT: () => /[^{}\s\f\uFEFF\u2060\u200B\[][^{}\n]*/,
-
-    Q_MESSAGE_TEXT: () => /[^{}\n\\"]+/,
+    ESCAPED_BRACES: () => /\{\{|}}/,
   },
 });

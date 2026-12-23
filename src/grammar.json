@@ -1,6 +1,6 @@
 {
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
-  "name": "elzmessages",
+  "name": "elztm",
   "rules": {
     "source_file": {
       "type": "REPEAT",
@@ -461,14 +461,6 @@
         }
       ]
     },
-    "PROPERTY_KEYWORD": {
-      "type": "PATTERN",
-      "value": "zero|one|two|few|many|other|empty"
-    },
-    "ESCAPED_BRACES": {
-      "type": "PATTERN",
-      "value": "\\{\\{|}}"
-    },
     "interpolation": {
       "type": "SEQ",
       "members": [
@@ -700,34 +692,34 @@
         }
       ]
     },
-    "_COMMENT_TEXT": {
+    "PROPERTY_KEYWORD": {
       "type": "PATTERN",
-      "value": ".+"
+      "value": "zero|one|two|few|many|other|empty"
     },
     "DIRECTIVE_NAME": {
       "type": "PATTERN",
       "value": "[A-Z]+"
-    },
-    "INTEGER": {
-      "type": "PATTERN",
-      "value": "[0-9]+"
     },
     "IDENTIFIER": {
       "type": "PATTERN",
       "value": "[_\\p{XID_Start}][_\\p{XID_Continue}]*",
       "flags": "u"
     },
+    "INTEGER": {
+      "type": "PATTERN",
+      "value": "[0-9]+"
+    },
+    "_COMMENT_TEXT": {
+      "type": "PATTERN",
+      "value": ".+"
+    },
     "STRING_TEXT": {
       "type": "PATTERN",
       "value": "[^\"\\n\\\\]+"
     },
-    "ESCAPE_SEQUENCE": {
+    "Q_MESSAGE_TEXT": {
       "type": "PATTERN",
-      "value": "\\\\[\\n\\\\\"trn]"
-    },
-    "BAD_ESCAPE_SEQUENCE": {
-      "type": "PATTERN",
-      "value": "\\\\[^\\n\\\\\"trn]"
+      "value": "[^{}\\n\\\\\"]+"
     },
     "UI_MESSAGE_TEXT": {
       "type": "PATTERN",
@@ -737,9 +729,17 @@
       "type": "PATTERN",
       "value": "[^{}\\s\\f\\uFEFF\\u2060\\u200B\\[][^{}\\n]*"
     },
-    "Q_MESSAGE_TEXT": {
+    "ESCAPE_SEQUENCE": {
       "type": "PATTERN",
-      "value": "[^{}\\n\\\\\"]+"
+      "value": "\\\\[\\n\\\\\"trn]"
+    },
+    "BAD_ESCAPE_SEQUENCE": {
+      "type": "PATTERN",
+      "value": "\\\\[^\\n\\\\\"trn]"
+    },
+    "ESCAPED_BRACES": {
+      "type": "PATTERN",
+      "value": "\\{\\{|}}"
     }
   },
   "extras": [
